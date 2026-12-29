@@ -19,4 +19,4 @@ repos:
   hooks:
     - id: uv-lock
     - id: uv-export
-      args: ["-o", "doc/requirements.txt"]
+      args: ["--no-emit-project", "-o", "doc/requirements.txt"]
