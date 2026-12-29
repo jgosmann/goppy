@@ -235,8 +235,12 @@ class OnlineGP:
             derivative=lambda v: np.einsum(
                 "ijk,jl->ilk", v.input_vs_train_dist["derivative"], v.svs
             ),
-            mse_derivative=lambda v: -2
-            * np.einsum("ijk,ji->ik", v.input_vs_train_dist["derivative"], v.mse_svs),
+            mse_derivative=lambda v: (
+                -2
+                * np.einsum(
+                    "ijk,ji->ik", v.input_vs_train_dist["derivative"], v.mse_svs
+                )
+            ),
         )
 
         if "mean" in what:

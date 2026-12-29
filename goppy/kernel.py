@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Provides kernels for the use with Gaussian processes."""
 
 import numpy as np

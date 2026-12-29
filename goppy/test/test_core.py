@@ -1,5 +1,6 @@
 """Unit tests for goppy module."""
 
+from typing import ClassVar
 from unittest.mock import ANY, MagicMock, call
 
 import numpy as np
@@ -48,7 +49,7 @@ class GPBuilder:
 
 
 class TestOnlineGP:
-    datasets = [
+    datasets: ClassVar[list[dict]] = [
         {
             # normal dataset
             "training": {
@@ -189,8 +190,7 @@ class TestLazyVarCollection:
         mock = MagicMock()
         var_collection = _LazyVarCollection(test_var=mock)
         assert_that(mock.called, is_(False))
-        # pylint: disable=pointless-statement
-        var_collection.test_var
+        var_collection.test_var  # noqa: B018
         assert_that(mock.called, is_(True))
 
     def test_caches_function_result(self):

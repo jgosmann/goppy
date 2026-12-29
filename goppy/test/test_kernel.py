@@ -1,5 +1,7 @@
 """Unit tests for kernel module."""
 
+from typing import ClassVar
+
 import numpy as np
 from hamcrest import assert_that, equal_to, is_
 from numpy.testing import assert_almost_equal, assert_equal
@@ -13,7 +15,7 @@ from ..kernel import (
 
 
 class KernelTest:
-    datasets = []
+    datasets: ClassVar[list[dict]] = []
 
     def create_kernel(self, **kwargs):
         raise NotImplementedError()
@@ -62,7 +64,7 @@ class KernelTest:
 
 
 class TestExponentialKernel(KernelTest):
-    datasets = [
+    datasets: ClassVar[list[dict]] = [
         {
             "x1": np.array([[1, 1, 1], [1, 2, 1]]),
             "x2": np.array([[1, 2, 3], [4, 2, 1]]),
@@ -91,7 +93,7 @@ class TestExponentialKernel(KernelTest):
 
 
 class TestMatern32Kernel(KernelTest):
-    datasets = [
+    datasets: ClassVar[list[dict]] = [
         {
             "x1": np.array([[1, 1, 1], [1, 2, 1]]),
             "x2": np.array([[1, 2, 3], [4, 2, 1]]),
@@ -115,7 +117,7 @@ class TestMatern32Kernel(KernelTest):
 
 
 class TestMatern52Kernel(KernelTest):
-    datasets = [
+    datasets: ClassVar[list[dict]] = [
         {
             "x1": np.array([[1, 1, 1], [1, 2, 1]]),
             "x2": np.array([[1, 2, 3], [4, 2, 1]]),
@@ -139,7 +141,7 @@ class TestMatern52Kernel(KernelTest):
 
 
 class TestSquaredExponentialKernel(KernelTest):
-    datasets = [
+    datasets: ClassVar[list[dict]] = [
         {
             "x1": np.array([[1, 1, 1], [1, 2, 1]]),
             "x2": np.array([[1, 2, 3], [4, 2, 1]]),

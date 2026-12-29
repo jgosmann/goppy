@@ -8,10 +8,10 @@ from .kernel import (
 )
 
 __all__ = [
-    "OnlineGP",
-    "Kernel",
     "ExponentialKernel",
+    "Kernel",
     "Matern32Kernel",
     "Matern52Kernel",
+    "OnlineGP",
     "SquaredExponentialKernel",
 ]

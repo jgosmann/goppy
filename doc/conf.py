@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # GopPy documentation build configuration file, created by
 # sphinx-quickstart on Sun Mar 16 15:40:24 2014.

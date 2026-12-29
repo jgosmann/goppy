@@ -44,7 +44,7 @@ dev = [
     "pytest-cov>=7.1.0,<8",
     "sphinx>=7.1.2,<8",
     "sphinx-rtd-theme>=1.2.2,<2",
-    "ruff>=0.7.1,<0.8",
+    "ruff>=0.17.8,<0.18",
 ]
 
 [tool.uv]
