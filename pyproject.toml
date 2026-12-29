@@ -1,51 +1,64 @@
-[tool.poetry]
-authors = ["Jan Gosmann <jan@hyper-world.de>"]
-classifiers = [
-  "Development Status :: 5 - Production/Stable",
-  "Intended Audience :: Developers",
-  "Intended Audience :: Information Technology",
-  "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: MIT License",
-  "Programming Language :: Python",
-  "Topic :: Software Development",
-  "Topic :: Scientific/Engineering",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-]
-description = "GopPy (Gaussian Online Processes for Python) is a pure Python module providing a Gaussian process implementation which allows 'to efficiently add new data online."
-documentation = "https://goppy.readthedocs.io/en/latest/"
-homepage = "https://github.com/jgosmann/goppy"
-keywords = ["Gaussian processes", "machine learning", "online learning"]
-license = "MIT"
+[project]
 name = "goppy"
+version = "1.1.2"
+description = "GopPy (Gaussian Online Processes for Python) is a pure Python module providing a Gaussian process implementation which allows 'to efficiently add new data online."
+authors = [{ name = "Jan Gosmann", email = "jan@hyper-world.de" }]
+requires-python = ">=3.9"
 readme = "README.rst"
-repository = "https://github.com/jgosmann/goppy"
-version = "1.1.2" # also update in doc/conf.py
+license = "MIT"
+keywords = [
+    "Gaussian processes",
+    "machine learning",
+    "online learning",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Topic :: Software Development",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["numpy>=1.26.0,<3"]
 
-[tool.poetry.dependencies]
-numpy = ">=1.26.0,<3"
-python = ">=3.9"
+[project.urls]
+Homepage = "https://github.com/jgosmann/goppy"
+Repository = "https://github.com/jgosmann/goppy"
+Documentation = "https://goppy.readthedocs.io/en/latest/"
 
-[tool.poetry.group.dev.dependencies]
-PyHamcrest = "^2.0.4"
-matplotlib = "^3.7.2"
-numpydoc = "^1.5.0"
-pytest = "^8.3.3"
-pytest-cov = "^5.0.0"
-sphinx = "^7.1.2"
-sphinx-rtd-theme = "^1.2.2"
-ruff = "^0.7.1"
+[dependency-groups]
+dev = [
+    "PyHamcrest>=2.0.4,<3",
+    "matplotlib>=3.7.2,<4",
+    "numpydoc>=1.5.0,<2",
+    "pytest>=8.3.3,<9",
+    "pytest-cov>=5.0.0,<6",
+    "sphinx>=7.1.2,<8",
+    "sphinx-rtd-theme>=1.2.2,<2",
+    "ruff>=0.7.1,<0.8",
+]
+
+[tool.uv]
+default-groups = "all"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
 
 [tool.ruff]
 extend-exclude = ["doc/pyplots"]
 
 [tool.ruff.lint]
 extend-select = ["I"]
-
-[build-system]
-build-backend = "poetry.core.masonry.api"
-requires = ["poetry-core"]

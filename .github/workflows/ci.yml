@@ -13,9 +13,9 @@ jobs:
       matrix:
         check:
           - name: Check code-formatting
-            run: poetry run ruff format --check .
+            run: uv run ruff format --check .
           - name: Lint
-            run: poetry run ruff check
+            run: uv run ruff check
     steps:
       - uses: actions/checkout@v4
       - run: git fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main
@@ -70,11 +70,11 @@ jobs:
       - uses: ./.github/actions/setup-project
 
       - name: Install specific NumPy version
-        run: poetry run pip install numpy==${{ matrix.numpy-version }}
+        run: uv run pip install numpy==${{ matrix.numpy-version }}
         if: matrix.numpy-version != ''
 
       - name: Test and measure coverage with pytest
-        run: poetry run pytest --verbose --cov=goppy --cov-report=xml
+        run: uv run pytest --verbose --cov=goppy --cov-report=xml
       - uses: codecov/codecov-action@v4
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
@@ -103,10 +103,13 @@ jobs:
             ${{ runner.os }}-py3.13-venv-
       - uses: ./.github/actions/setup-project
 
+      - name: Build
+        run: uv build
+
       - name: Publish to PyPI
-        run: poetry publish --build
+        run: uv publish
         env:
-          POETRY_PYPI_TOKEN_PYPI: ${{ secrets.PYPI_TOKEN }}
+          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
 
       - name: Set version
         id: version
